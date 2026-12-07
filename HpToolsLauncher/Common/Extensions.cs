@@ -31,13 +31,19 @@
  */
 
 using System;
-using System.Linq;
-using System.ComponentModel;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
+using System.Security.Cryptography;
+using System.Text;
+using System.Xml.Serialization;
 
 namespace HpToolsLauncher.Common
 {
+    using C = Constants;
     internal static class Extensions
     {
         private const char UNDERSCORE = '_';
@@ -185,6 +191,48 @@ namespace HpToolsLauncher.Common
         {
             if (source == null || value == null) return false;
             return source.EndsWith(value, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static string AppendSuffix(this Uri uri, string suffix)
+        {
+            try
+            {
+                UriBuilder uriBuilder = new(uri);
+                uriBuilder.Path = Path.Combine(uriBuilder.Path, suffix);
+                return Uri.UnescapeDataString(uriBuilder.ToString());
+            }
+            catch
+            {
+                string prefix = uri.ToString().TrimEnd(C.SLASH);
+                suffix = suffix.TrimStart(C.SLASH);
+                return $"{prefix}/{suffix}";
+            }
+        }
+
+        public static string GetStringValue(this Enum value)
+        {
+            string stringValue = value.ToString();
+            Type type = value.GetType();
+            FieldInfo fieldInfo = type.GetField(value.ToString());
+            if (fieldInfo.GetCustomAttributes(typeof(StringValueAttribute), false) is StringValueAttribute[] attrs && attrs.Any())
+            {
+                stringValue = attrs[0].Value;
+            }
+            return stringValue;
+        }
+
+        public static string GetMD5Hash(this string text)
+        {
+            using MD5 md5 = MD5.Create();
+            byte[] computedHash = md5.ComputeHash(Encoding.UTF8.GetBytes(text));
+            return new SoapHexBinary(computedHash).ToString();
+        }
+
+        public static T DeserializeXML<T>(this string xml) where T : class
+        {
+            XmlSerializer ser = new(typeof(T));
+            using StringReader sr = new(xml);
+            return (T)ser.Deserialize(sr);
         }
     }
 }

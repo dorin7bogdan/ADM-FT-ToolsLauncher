@@ -64,7 +64,7 @@ namespace HpToolsLauncher
         private const string ID = "ID";
         private const string NAME = "Name";
         private const string ORDERBY_MESSAGE = "Test sets will be executed in ascending order by {0}.";
-        private const string _QCBIN = "/qcbin";
+        private const string _QCBIN = Constants._QCBIN;
 
         private ITDConnection13 TdConnection
         {

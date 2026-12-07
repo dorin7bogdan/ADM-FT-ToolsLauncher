@@ -42,6 +42,7 @@ namespace HpToolsLauncher
     public enum TestStorageType
     {
         Alm,
+        AlmLabManagement,
         FileSystem,
         Unknown
     }

@@ -91,6 +91,63 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AlmLabMgmtClient\Result\LabPublisher.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\Error.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\Failure.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\JUnitTestCaseStatus.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\Properties.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\Property.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\TestCase.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\TestSuite.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Model\TestSuites.cs" />
+    <Compile Include="AlmLabMgmtClient\Result\Publisher.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Auth\ApiKeyAuthenticator.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Auth\AuthManager.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Auth\RestAuthenticator.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Client\RestClient.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Factory\PollHandlerFactory.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Factory\RunHandlerFactory.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\BvsRunHandler.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\EventLogHandler.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\HandlerBase.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\LabPollHandler.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\PollHandler.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\RunHandler.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\StopRunHandler.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Handler\TestSetRunHandler.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Interface\IAuthenticator.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Interface\IClient.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Interface\ILogger.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Interface\IRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\EventLogRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetAlmVersionRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetBvsRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetBvsTestSetsRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetLabRunEntityDataRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetLabRunEntityTestSetRunsRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetRequestBase.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetRunEntityNameRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetTestInstancesRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\GetTestSetRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\PollAlmLabMgmtRunRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\PostRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\PostRequestBase.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\RequestBase.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\StartRunEntityRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Request\StopEntityRequest.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Response\Response.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Response\RunResponse.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\RunManager.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\AlmLabException.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\AlmRunReportUrlBuilder.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\AlmVersion.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\Args.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\ConsoleLogger.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\Credentials.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\JUnitParser.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\ResourceAccessLevel.cs" />
+    <Compile Include="AlmLabMgmtClient\SDK\Util\Xml.cs" />
+    <Compile Include="Common\Constants.cs" />
     <Compile Include="Common\ElevatedProcessAdapter.cs" />
     <Compile Include="Common\Encoder.cs" />
     <Compile Include="Common\InteractiveDesktopRunner.cs" />
@@ -100,6 +157,7 @@
     <Compile Include="Common\ProcessAdapter.cs" />
     <Compile Include="Common\ProcessAdapterFactory.cs" />
     <Compile Include="Common\RunAsUser.cs" />
+    <Compile Include="Common\StringValueAttribute.cs" />
     <Compile Include="Common\TestSetItem.cs" />
     <Compile Include="Common\UftProps.cs" />
     <Compile Include="Common\UftRunMode.cs" />
@@ -132,6 +190,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Runners\RunnerBase.cs" />
+    <Compile Include="Runners\AlmLabTestSetsRunner.cs" />
     <Compile Include="Common\TestData.cs" />
     <Compile Include="Common\TestInfo.cs" />
     <Compile Include="Common\TestParameterInfo.cs" />
@@ -201,6 +260,9 @@
     </BootstrapperPackage>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <Compile Remove="obj\**\*.cs;bin\**\*.cs;HpToolsLauncherTests\**\*.cs" />
+  </ItemGroup>
   <PropertyGroup>
     <PostBuildEvent>
     </PostBuildEvent>

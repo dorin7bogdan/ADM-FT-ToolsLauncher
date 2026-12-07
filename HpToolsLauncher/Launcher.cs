@@ -54,14 +54,13 @@ namespace HpToolsLauncher
 
     public class Launcher
     {
-        private const string MINUS_ONE = "-1";
-        private const string ZERO = "0";
-        private const string ONE = "1";
-        private const string TRUE = "true";
-        private const string FALSE = "false";
-        private const string YES = "yes";
-        private const string NO = "no";
-        private const string N = "N";
+        private const string MINUS_ONE = Constants.MINUS_ONE;
+        private const string ZERO = Constants.ZERO;
+        private const string ONE = Constants.ONE;
+        private const string TRUE = Constants.TRUE;
+        private const string FALSE = Constants.FALSE;
+        private const string YES = Constants.YES;
+        private const string NO = Constants.NO;
         private const string TEST = "Test";
         private const string LEAVE_UFT_OPEN_IF_VISIBLE = "leaveUftOpenIfVisible";
         private const string FS_UFT_RUN_MODE = "fsUftRunMode";
@@ -92,23 +91,23 @@ namespace HpToolsLauncher
         private const string DDMMYYYYHHmmssfff = "ddMMyyyyHHmmssfff";
         private const string RUN_TYPE = "runType";
         private const string UNIQUE_TIMESTAMP = "uniqueTimeStamp";
-        private const string RESULTS_FILENAME = "resultsFilename";
+        private const string RESULTS_FILENAME = Constants.RESULTS_FILENAME;
         private const string ADDITIONAL_ATTRIBUTE = "AdditionalAttribute";
         private const string SCRIPT_RTS = "ScriptRTS";
         private const string SUMMARY_DATA_LOG = "SummaryDataLog";
         private const string WARNING = "Warning";
         private const string RESULT_TEST_NAME_ONLY = "resultTestNameOnly";
         private const string RESULT_UNIFIED_TEST_CLASSNAME = "resultUnifiedTestClassname";
-        private const string ALM_CLIENT_ID = "almClientID";
+        private const string ALM_CLIENT_ID = Constants.ALM_CLIENT_ID;
         private const string ALM_API_KEY_SECRET_BASIC_AUTH = "almApiKeySecretBasicAuth";
-        private const string ALM_API_KEY_SECRET = "almApiKeySecret";
+        private const string ALM_API_KEY_SECRET = Constants.ALM_API_KEY_SECRET;
         private const string ALM_RUN_HOST = "almRunHost";
         private const string ALM_PASSWORD_BASIC_AUTH = "almPasswordBasicAuth";
-        private const string ALM_PASSWORD = "almPassword";
-        private const string ALM_SERVER_URL = "almServerUrl";
-        private const string ALM_USERNAME = "almUsername";
-        private const string ALM_DOMAIN = "almDomain";
-        private const string ALM_PROJECT = "almProject";
+        private const string ALM_PASSWORD = Constants.ALM_PASSWORD;
+        private const string ALM_SERVER_URL = Constants.ALM_SERVER_URL;
+        private const string ALM_USERNAME = Constants.ALM_USERNAME;
+        private const string ALM_DOMAIN = Constants.ALM_DOMAIN;
+        private const string ALM_PROJECT = Constants.ALM_PROJECT;
         private const string FILTER_TESTS = "FilterTests";
         private const string FILTER_BY_NAME = "FilterByName";
         private const string FILTER_BY_STATUS = "FilterByStatus";
@@ -122,10 +121,10 @@ namespace HpToolsLauncher
         private const string PARALLEL = "Parallel";
         private const string ENV = "Env";
         private const string ROOT = "Root\\";
-        private const string TEST_SET = "TestSet";
+        private const string TEST_SET = Constants.ALM_TEST_SET_PREFIX;
         private const string ALM_RUN_MODE = "almRunMode";
         private const string ALM_TIMEOUT = "almTimeout";
-        private const string SSO_ENABLED = "SSOEnabled";
+        private const string SSO_ENABLED = Constants.SSO_ENABLED;
 
         private const string JOB_SUCCEEDED = "Job succeeded";
         private const string JOB_PARTIAL_FAILED = "Job partial failed (Passed with failed tests)";
@@ -375,7 +374,7 @@ namespace HpToolsLauncher
             {
                 case TestStorageType.Alm:
                     //check that all required parameters exist
-                    bool isSSOEnabled = _ciParams.ContainsKey(SSO_ENABLED) && Convert.ToBoolean(_ciParams[SSO_ENABLED]);
+                    bool isSSOEnabled = _ciParams.GetOrDefault(SSO_ENABLED).Trim().ToLower().In(_one_true_yes);
                     if (isSSOEnabled)
                     {
                         foreach (string param1 in requiredParamsForQcRunInSSOMode)
@@ -517,6 +516,9 @@ namespace HpToolsLauncher
                         clientID,
                         apiKey,
                         almTestSetsOrderByCriteria);
+                    break;
+                case TestStorageType.AlmLabManagement:
+                    runner = new AlmLabTestSetsRunner(_ciParams, _xmlBuilder);
                     break;
                 case TestStorageType.FileSystem:
                     bool displayController = _ciParams.GetOrDefault(DISPLAY_CONTROLLER).Trim().ToLower().In(_one_true_yes);
@@ -672,9 +674,9 @@ namespace HpToolsLauncher
                         return null;
                     }
 
-                    IEnumerable<string> jenkinsEnvVariablesWithCommas = GetParamsWithPrefix(JENKINS_ENV);
+                    IEnumerable<string> jenkinsEnvVarsWithCommas = GetParamsWithPrefix(JENKINS_ENV);
                     Dictionary<string, string> jenkinsEnvVariables = [];
-                    foreach (string var in jenkinsEnvVariablesWithCommas)
+                    foreach (string var in jenkinsEnvVarsWithCommas)
                     {
                         string[] nameVal = var.Split(_comma_semicolon);
                         jenkinsEnvVariables.Add(nameVal[0], nameVal[1]);
@@ -975,7 +977,7 @@ namespace HpToolsLauncher
                 if (results == null)
                     Environment.Exit((int)ExitCodeEnum.Failed);
 
-                if (_runType == TestStorageType.Alm) // for FileSystem the report is already generated inside FileSystemTestsRunner.Run()
+                if (_runType.In(TestStorageType.Alm, TestStorageType.AlmLabManagement)) // for FileSystem the report is already generated inside FileSystemTestsRunner.Run()
                 {
                     InitXmlBuilder(resultsFile);
                     FileInfo fi = new(resultsFile);
