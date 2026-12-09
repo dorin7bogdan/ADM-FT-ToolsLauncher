@@ -86,18 +86,14 @@ namespace HpToolsLauncher.Common
             return Uri.IsWellFormedUriString(url, UriKind.RelativeOrAbsolute);
         }
 
-        public static bool EqualsIgnoreCase(this string s1, string s2)
+        public static bool EqualsEx(this string s1, string s2)
         {
             return (s1 == null || s2 == null) ? (s1 == s2) : s1.Equals(s2, StringComparison.OrdinalIgnoreCase);
         }
 
-        public static bool In(this string str, bool ignoreCase, params string[] values)
+        public static bool InEx(this string str, params string[] values)
         {
-            if (ignoreCase)
-            {
-                return values != null && values.Any((string s) => EqualsIgnoreCase(str, s));
-            }
-            return In(str, values);
+            return values != null && values.Any((string s) => EqualsEx(str, s));
         }
 
         public static bool In<T>(this T obj, params T[] values)
@@ -105,13 +101,9 @@ namespace HpToolsLauncher.Common
             return values != null && values.Any((T o) => Equals(obj, o));
         }
 
-        public static bool In(this string str, IList<string> values, bool ignoreCase = false)
+        public static bool InEx(this string str, IList<string> values)
         {
-            if (ignoreCase)
-            {
-                return values?.Any((string s) => EqualsIgnoreCase(str, s)) ?? (str == null);
-            }
-            return In(str, values);
+            return values?.Any((string s) => EqualsEx(str, s)) ?? (str == null);
         }
 
         public static bool In<T>(this T obj, IList<T> values)
@@ -162,7 +154,7 @@ namespace HpToolsLauncher.Common
             return [.. source.Where(s => !string.Equals(s, value, comparison))];
         }
 
-        public static bool ContainsIgnoreCase(this string source, string value)
+        public static bool ContainsEx(this string source, string value)
         {
             if (source == null || value == null) return false;
             return source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0;
@@ -181,13 +173,13 @@ namespace HpToolsLauncher.Common
             return Convert.ToBase64String(bytes);
         }
 
-        public static bool StartsWithIgnoreCase(this string source, string value)
+        public static bool StartsWithEx(this string source, string value)
         {
             if (source == null || value == null) return false;
             return source.StartsWith(value, StringComparison.OrdinalIgnoreCase);
         }
 
-        public static bool EndsWithIgnoreCase(this string source, string value)
+        public static bool EndsWithEx(this string source, string value)
         {
             if (source == null || value == null) return false;
             return source.EndsWith(value, StringComparison.OrdinalIgnoreCase);

@@ -99,10 +99,10 @@ namespace HpToolsLauncher
         private const string RESULT_TEST_NAME_ONLY = "resultTestNameOnly";
         private const string RESULT_UNIFIED_TEST_CLASSNAME = "resultUnifiedTestClassname";
         private const string ALM_CLIENT_ID = Constants.ALM_CLIENT_ID;
-        private const string ALM_API_KEY_SECRET_BASIC_AUTH = "almApiKeySecretBasicAuth";
+        private const string ALM_API_KEY_SECRET_BASIC_AUTH = Constants.ALM_API_KEY_SECRET_BASIC_AUTH;
         private const string ALM_API_KEY_SECRET = Constants.ALM_API_KEY_SECRET;
         private const string ALM_RUN_HOST = "almRunHost";
-        private const string ALM_PASSWORD_BASIC_AUTH = "almPasswordBasicAuth";
+        private const string ALM_PASSWORD_BASIC_AUTH = Constants.ALM_PASSWORD_BASIC_AUTH;
         private const string ALM_PASSWORD = Constants.ALM_PASSWORD;
         private const string ALM_SERVER_URL = Constants.ALM_SERVER_URL;
         private const string ALM_USERNAME = Constants.ALM_USERNAME;
@@ -580,7 +580,7 @@ namespace HpToolsLauncher
                         }
                         else
                         {
-                            if (fsTestType.EqualsIgnoreCase(RERUN_ALL_TESTS))
+                            if (fsTestType.EqualsEx(RERUN_ALL_TESTS))
                             {
                                 ConsoleWriter.WriteLine("The entire test set will run again.");
                                 int rerunNum = numberOfReruns[0];
@@ -596,7 +596,7 @@ namespace HpToolsLauncher
                                     validTests.AddRange(validBuildTests);
                                 }
                             }
-                            else if (fsTestType.EqualsIgnoreCase(RERUN_SPECIFIC_TESTS))
+                            else if (fsTestType.EqualsEx(RERUN_SPECIFIC_TESTS))
                             {
                                 ConsoleWriter.WriteLine("Only the specific tests will run again.");
                                 int rerunNum = numberOfReruns[0];
@@ -615,7 +615,7 @@ namespace HpToolsLauncher
                                     }
                                 }
                             }
-                            else if (fsTestType.EqualsIgnoreCase(RERUN_FAILED_TESTS))
+                            else if (fsTestType.EqualsEx(RERUN_FAILED_TESTS))
                             {
                                 ConsoleWriter.WriteLine("Only the failed tests will run again.");
                                 Dictionary<string, TestData> failedDict = [];
@@ -982,7 +982,10 @@ namespace HpToolsLauncher
                     InitXmlBuilder(resultsFile);
                     FileInfo fi = new(resultsFile);
                     string error = string.Empty;
-                    if (_xmlBuilder.CreateXmlFromRunResults(results, out error))
+                    bool ok = results is AlmLabTestSuiteRunResults almLabResults
+                        ? almLabResults.CreateXml(_xmlBuilder)
+                        : _xmlBuilder.CreateXmlFromRunResults(results);
+                    if (ok)
                     {
                         Console.WriteLine(Resources.SummaryReportGenerated, fi.FullName);
                         if (_ciParams.GetOrDefault(GENERATE_JUNIT_REPORT).Trim().ToLower().In(_one_true_yes))
@@ -1053,7 +1056,24 @@ namespace HpToolsLauncher
                 int testIndex = 1;
                 if (!runner.RunWasCancelled)
                 {
-                    results.TestRuns.ForEach(tr => { string state = tr.HasWarnings ? $"{WARNING}" : $"{tr.TestState,-7}"; ConsoleWriter.WriteLine($"{state}: {tr.TestPath}[{testIndex}]"); testIndex++; });
+                    if (results is AlmLabTestSuiteRunResults almLabResults)
+                    {
+                        string suiteName = almLabResults.SuiteDisplayName.IsNullOrWhiteSpace()
+                            ? almLabResults.SuiteName
+                            : almLabResults.SuiteDisplayName;
+                        ConsoleWriter.WriteLine($"{almLabResults.EntityTypeName}: {suiteName} (id:{almLabResults.SuiteId})");
+
+                        for (int i = 0; i < results.TestRuns.Count; i++)
+                        {
+                            TestRunResults testRun = results.TestRuns[i];
+                            string state = testRun.HasWarnings ? WARNING : $"{testRun.TestState,-7}";
+                            ConsoleWriter.WriteLine($"{state}: {testRun.TestName} (id:{almLabResults.TestCaseIds[i]})");
+                        }
+                    }
+                    else
+                    {
+                        results.TestRuns.ForEach(tr => { string state = tr.HasWarnings ? $"{WARNING}" : $"{tr.TestState,-7}"; ConsoleWriter.WriteLine($"{state}: {tr.TestPath}[{testIndex}]"); testIndex++; });
+                    }
 
                     ConsoleWriter.WriteLine(Resources.LauncherDoubleSeperator);
 

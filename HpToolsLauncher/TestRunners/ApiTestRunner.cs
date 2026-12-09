@@ -290,7 +290,7 @@ namespace HpToolsLauncher
         private static DateTime? GetPropsTimestamp()
         {
             string name = Path.GetFileNameWithoutExtension(Launcher.CurrentPropsFilePath ?? string.Empty);
-            if (!name.StartsWithIgnoreCase(PROPS))
+            if (!name.StartsWithEx(PROPS))
                 return null;
             int start = name.Length;
             while (start > 0 && char.IsDigit(name[start - 1]))

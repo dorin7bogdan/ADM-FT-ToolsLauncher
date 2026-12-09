@@ -82,7 +82,7 @@ namespace HpToolsLauncher
                 return;
             }
 
-            if (Encrypter.USE_STDIN_KEY.In(true, args))
+            if (Encrypter.USE_STDIN_KEY.InEx(args))
             {
                 Encrypter.Create();
                 args = args.Exclude(Encrypter.USE_STDIN_KEY, true);

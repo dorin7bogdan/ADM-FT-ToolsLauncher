@@ -11,12 +11,18 @@
 
 namespace FTL.ALMLab.SDK.Util
 {
+    public enum EntityType
+    {
+        TestSet,
+        BVS
+    }
+
     public class Args
     {
         public Credentials Credentials { get; internal set; }
         public string ServerUrl { get; internal set; }
         public string ClientType { get; internal set; }
-        public string RunType { get; internal set; }
+        public EntityType EntityType { get; internal set; }
         public string EntityId { get; internal set; }
         public string Domain { get; internal set; }
         public string Project { get; internal set; }

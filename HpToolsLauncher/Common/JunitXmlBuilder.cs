@@ -89,10 +89,8 @@ namespace HpToolsLauncher.Common
         /// converts all data from the test results in to the Junit xml format and writes the xml file to disk.
         /// </summary>
         /// <param name="results"></param>
-        public bool CreateXmlFromRunResults(TestSuiteRunResults results, out string error)
+        public bool CreateXmlFromRunResults(TestSuiteRunResults results)
         {
-            error = string.Empty;
-
             _testSuites = new testsuites();
 
             testsuite uftts = new()
@@ -114,38 +112,24 @@ namespace HpToolsLauncher.Common
                 }
                 else
                 {
-                    //Console.WriteLine("CreateXmlFromRunResults, Functional Testing test");
                     testcase ufttc = ConvertUFTRunResultsToTestcase(testRes);
                     uftts.AddTestCase(ufttc);
                 }
             }
             if (uftts.testcase.Length > 0)
             {
-                //Console.WriteLine("CreateXmlFromRunResults, add test case to test suite");
                 _testSuites.AddTestsuite(uftts);
-            }
-            else
-            {
-                //Console.WriteLine("CreateXmlFromRunResults, no Functional Testing test case to write");
             }
 
             try
             {
                 if (File.Exists(XmlName))
                 {
-                    //Console.WriteLine("CreateXmlFromRunResults, file exist - delete file");
                     File.Delete(XmlName);
                 }
-                // else
-                //{
-                //Console.WriteLine("CreateXmlFromRunResults, file does not exist");
-                // }
 
                 using (Stream s = File.OpenWrite(XmlName))
                 {
-                    //Console.WriteLine("CreateXmlFromRunResults, write test results to xml file");
-                    //Console.WriteLine("_testSuites: " + _testSuites.name + " tests: " + _testSuites.tests);
-                    //Console.WriteLine("_testSuites: " + _testSuites.ToString());
                     _serializer.Serialize(s, _testSuites);
                 }
 
@@ -153,18 +137,9 @@ namespace HpToolsLauncher.Common
             }
             catch (Exception ex)
             {
-                error = ex.Message;
+                ConsoleWriter.WriteErrLine(ex.Message);
                 return false;
             }
-
-            //Console.WriteLine("CreateXmlFromRunResults, XmlName: " + XmlName);
-            /*if (File.Exists(XmlName))
-            {
-                Console.WriteLine("CreateXmlFromRunResults, results file was created");
-            } else
-            {
-                Console.WriteLine("CreateXmlFromRunResults, results file was not created");
-            }*/
         }
 
         /// <summary>

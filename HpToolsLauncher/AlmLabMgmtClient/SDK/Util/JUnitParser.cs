@@ -17,10 +17,10 @@ using System.Collections.Generic;
 
 namespace AlmLabMgmtClient.SDK.Util
 {
-    public class JUnitParser
+    public class JUnitParser(string entityId, EntityType entityType)
     {
-        private readonly string _entityId;
         private const string TESTSET_NAME = "testset-name";
+        private const string TESTSET_ID = "testset-id";
         private const string TEST_SUBTYPE = "test-subtype";
         private const string TESTCYCL_ID = "testcycl-id";
         private const string TEST_CONFIG_NAME = "test-config-name";
@@ -32,71 +32,101 @@ namespace AlmLabMgmtClient.SDK.Util
         private const string NO_RUN = "No Run";
         private const string ZERO = "0";
 
-        public JUnitParser(string entityId)
-        {
-            _entityId = entityId;
-        }
-
         public TestSuites ToModel(IList<IDictionary<string, string>> testInstanceRuns, string entityName, string url, string domain, string project)
         {
-            var testSets = BuildTestSets(testInstanceRuns, entityName, url, domain, project);
+            var testSuites = BuildTestSuitesFromInstanceRuns(testInstanceRuns, entityName, url, domain, project);
 
-            return CreateTestSuites(testSets);
+            return CreateTestSuites(testSuites);
         }
 
-        private TestSuites CreateTestSuites(IDictionary<string, TestSuite> testSets)
+        private TestSuites CreateTestSuites(IDictionary<string, TestSuite> suitesById)
         {
-            TestSuites res = new TestSuites();
+            TestSuites res = new();
             List<TestSuite> testsuites = res.ListOfTestSuites;
-            testSets.Values.ForEach(ts => testsuites.Add(ts));
+            suitesById.Values.ForEach(testsuites.Add);
             return res;
         }
 
-        private IDictionary<string, TestSuite> BuildTestSets(IList<IDictionary<string, string>> testInstanceRuns, string bvsName, string url, string domain, string project)
+        private IDictionary<string, TestSuite> BuildTestSuitesFromInstanceRuns(IList<IDictionary<string, string>> testInstanceRuns, string entityName, string url, string domain, string project)
         {
-            Dictionary<string, TestSuite> testSets = [];
-            foreach (var entity in testInstanceRuns)
+            Dictionary<string, TestSuite> suitesById = [];
+            foreach (var testInstanceRun in testInstanceRuns)
             {
-                entity.TryGetValue(TESTCYCL_ID, out string testSetId);
-                TestSuite testsuite;
-                if (testSets.ContainsKey(testSetId))
+                string suiteId = entityType == EntityType.BVS ? GetValue(testInstanceRun, TESTSET_ID) : entityId;
+                if (suiteId.IsNullOrWhiteSpace())
                 {
-                    testsuite = testSets[testSetId];
+                    suiteId = entityId;
                 }
-                else
+
+                if (!suitesById.TryGetValue(suiteId, out TestSuite testsuite))
                 {
-                    testsuite = new TestSuite();
-                    testSets.Add(testSetId, testsuite);
+                    testsuite = new()
+                    {
+                        Id = suiteId,
+                        AlmLabEntityName = GetEntityName(testInstanceRun, entityName)
+                    };
+                    suitesById.Add(suiteId, testsuite);
                 }
-                testsuite.ListOfTestCases.Add(GetTestCase(entity, bvsName, url, domain, project));
+                testsuite.ListOfTestCases.Add(GetTestCase(testInstanceRun, entityName, url, domain, project));
             }
-            return testSets;
+            return suitesById;
         }
 
-        private TestCase GetTestCase(IDictionary<string, string> entity, string bvsName, string url, string domain, string project)
+        private TestCase GetTestCase(IDictionary<string, string> entity, string entityName, string url, string domain, string project)
         {
+            string reportUrl = TestCaseStatusUpdater.GetTestInstanceRunUrl(entity, url, domain, project);
             TestCase tc = new TestCase
             {
-                Classname = GetTestSetName(entity, bvsName),
+                Classname = GetTestCaseXmlName(entity, entityName),
                 Name = GetTestName(entity),
+                Id = GetValue(entity, TESTCYCL_ID),
                 Time = GetTime(entity),
                 StartExecDateTime = GetTimestamp(entity),
-                Type = entity[TEST_SUBTYPE]
+                Type = entity[TEST_SUBTYPE],
+                Report = reportUrl
             };
             TestCaseStatusUpdater.Update(tc, entity, url, domain, project);
+
+            List<string> details = [];
+            AddDetail(details, "Test subtype", GetValue(entity, TEST_SUBTYPE));
+            AddDetail(details, "Run ID", GetValue(entity, "run-id"));
+            AddDetail(details, "ALM test run", reportUrl);
+            if (details.Count > 0)
+            {
+                tc.ListOfSystemOuts.Add(string.Join(Environment.NewLine, details));
+            }
 
             return tc;
         }
 
-        private string GetTestSetName(IDictionary<string, string> entity, string bvsName)
+        private static string GetValue(IDictionary<string, string> entity, string key)
         {
-            string ret = $"{bvsName}.(Unnamed test set)";
-            entity.TryGetValue(TESTSET_NAME, out string testSetName);
-            if (!testSetName.IsNullOrWhiteSpace())
+            return entity.TryGetValue(key, out string value) ? value : null;
+        }
+
+        private static void AddDetail(List<string> details, string name, string value)
+        {
+            if (!value.IsNullOrWhiteSpace())
             {
-                ret = $"{bvsName} (id:{_entityId}).{testSetName}";
+                details.Add($"{name}: {value}");
             }
-            return ret;
+        }
+
+        private static string GetEntityName(IDictionary<string, string> entity, string entityName)
+        {
+            string name = GetValue(entity, TESTSET_NAME);
+            if (name.IsNullOrWhiteSpace())
+                name = entityName.IsNullOrWhiteSpace() ? "Unnamed entity" : entityName;
+
+            return name;
+        }
+
+        private string GetTestCaseXmlName(IDictionary<string, string> entity, string entityName)
+        {
+            string testSetName = GetValue(entity, TESTSET_NAME);
+            return testSetName.IsNullOrWhiteSpace()
+                ? $"{entityName}.(Unnamed test set)"
+                : $"{entityName} (id:{entityId}).{testSetName}";
         }
 
         private string GetTestName(IDictionary<string, string> entity)
@@ -126,6 +156,11 @@ namespace AlmLabMgmtClient.SDK.Util
             entity.TryGetValue(START_EXEC_DATE, out string date);
             entity.TryGetValue(START_EXEC_TIME, out string time);
 
+            if (date.IsNullOrWhiteSpace())
+                return time ?? string.Empty;
+            if (time.IsNullOrWhiteSpace())
+                return date;
+
             return $"{date} {time}";
         }
 
@@ -148,7 +183,7 @@ namespace AlmLabMgmtClient.SDK.Util
                 }
             }
 
-            private static string GetTestInstanceRunLink(IDictionary<string, string> entity, string url, string domain, string project)
+            public static string GetTestInstanceRunUrl(IDictionary<string, string> entity, string url, string domain, string project)
             {
                 string res = string.Empty;
                 entity.TryGetValue(RUN_ID, out string runId);
@@ -156,7 +191,7 @@ namespace AlmLabMgmtClient.SDK.Util
                 {
                     try
                     {
-                        res = $"To see the test instance run in ALM, go to: td://{project}.{domain}.{new Uri(url).Host}:8080/qcbin/[TestRuns]?EntityLogicalName=run&EntityID={runId}";
+                        res = $"td://{project}.{domain}.{new Uri(url).Host}:8080/qcbin/[TestRuns]?EntityLogicalName=run&EntityID={runId}";
                     }
                     catch (UriFormatException ex)
                     {
@@ -165,6 +200,12 @@ namespace AlmLabMgmtClient.SDK.Util
                 }
 
                 return res;
+            }
+
+            private static string GetTestInstanceRunLink(IDictionary<string, string> entity, string url, string domain, string project)
+            {
+                string runUrl = GetTestInstanceRunUrl(entity, url, domain, project);
+                return runUrl.IsNullOrWhiteSpace() ? string.Empty : $"To see the test instance run in ALM, go to: {runUrl}";
             }
 
             private static string GetAzureStatus(string status)

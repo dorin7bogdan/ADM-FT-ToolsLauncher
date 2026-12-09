@@ -691,13 +691,13 @@ namespace HpToolsLauncher
 
                 result.ReportPath = Path.Combine(testResults.ReportLocation, REPORT);
                 int slept = 0;
-                while (slept < 20000 && _qtpApplication.GetStatus().In([READY, WAITING], true))
+                while (slept < 20000 && _qtpApplication.GetStatus().InEx([READY, WAITING]))
                 {
                     Thread.Sleep(200);
                     slept += 200;
                 }
 
-                while (_qtpApplication.GetStatus().In([RUNNING, BUSY], true))
+                while (_qtpApplication.GetStatus().InEx([RUNNING, BUSY]))
                 {
                     Thread.Sleep(500);
                     if (_runCancelled())
@@ -722,12 +722,12 @@ namespace HpToolsLauncher
                 }
 
                 // the way to check the logical success of the target Functional Testing test is: app.Test.LastRunResults.Status == "Passed".
-                if (_qtpApplication.Test.LastRunResults.Status.EqualsIgnoreCase(PASSED))
+                if (_qtpApplication.Test.LastRunResults.Status.EqualsEx(PASSED))
                 {
                     testResults.TestState = TestState.Passed;
 
                 }
-                else if (_qtpApplication.Test.LastRunResults.Status.EqualsIgnoreCase(WARNING))
+                else if (_qtpApplication.Test.LastRunResults.Status.EqualsEx(WARNING))
                 {
                     testResults.TestState = TestState.Passed;
                     testResults.HasWarnings = true;

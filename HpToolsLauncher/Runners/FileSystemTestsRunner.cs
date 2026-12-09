@@ -720,7 +720,7 @@ namespace HpToolsLauncher
                 while (!IsSameOrSubdirectory(directories[i], commonParent))
                 {
                     string parent = Path.GetDirectoryName(commonParent.TrimTrailingSeparators());
-                    if (parent.IsNullOrWhiteSpace() || parent.EqualsIgnoreCase(commonParent))
+                    if (parent.IsNullOrWhiteSpace() || parent.EqualsEx(commonParent))
                         return string.Empty;
 
                     commonParent = parent;
@@ -748,7 +748,7 @@ namespace HpToolsLauncher
         private static bool IsSameOrSubdirectory(string path, string dir)
         {
             string normalizedDir = dir.TrimTrailingSeparators();
-            if (path.EqualsIgnoreCase(normalizedDir))
+            if (path.EqualsEx(normalizedDir))
                 return true;
 
             string prefix = normalizedDir.EndsWith($"{Path.DirectorySeparatorChar}", StringComparison.Ordinal)

@@ -41,7 +41,7 @@ namespace HpToolsLauncher.Interfaces
         CultureInfo Culture { get; set; }
         bool TestNameOnly { get; set; }
         bool UnifiedTestClassname { get; set; }
-        bool CreateXmlFromRunResults(TestSuiteRunResults results, out string error);
+        bool CreateXmlFromRunResults(TestSuiteRunResults results);
         testsuites TestSuites { get; }
         /// <summary>
         /// Create or update the xml report. This function can be called in a loop after each test execution in order to get the report built progressively

@@ -20,7 +20,7 @@ using System.Threading.Tasks;
 
 namespace FTL.ALMLab.Result
 {
-    public class LabPublisher(IClient client, string entityId, string runId, string nameSuffix) : Publisher(client, entityId, runId, nameSuffix)
+    public class LabPublisher(IClient client, string entityId, string runId, string nameSuffix, EntityType entityType) : Publisher(client, entityId, runId, nameSuffix, entityType)
     {
         private const string NAME = "name";
 
@@ -53,7 +53,7 @@ namespace FTL.ALMLab.Result
 
         protected override GetRequestBase GetRunEntityTestSetRunsRequest(IClient client, string runId)
         {
-            return new GetLabRunEntityTestSetRunsRequest(_client, _runId);
+            return new GetLabRunEntityTestSetRunsRequest(_client, _runId, _entityType);
         }
     }
 }

@@ -59,6 +59,9 @@ namespace FTL.ALMLab.Result.Model
         [XmlAttribute(AttributeName = "name")]
         public string Name { get; set; }
 
+        [XmlIgnore]
+        public string AlmLabEntityName { get; set; }
+
         [XmlAttribute(AttributeName = "tests")]
         public string Tests { get; set; }
         

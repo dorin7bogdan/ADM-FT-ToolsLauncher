@@ -11,27 +11,14 @@
 
 using FTL.ALMLab.SDK.Handler;
 using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Util;
-using HpToolsLauncher.Common;
 
 namespace FTL.ALMLab.SDK.Factory
 {
-    using C = Constants;
     public class PollHandlerFactory
     {
-        public PollHandler Create(IClient client, string runType, string entityId)
+        public PollHandler Create(IClient client, string entityId)
         {
-            PollHandler ret;
-            if (runType.In(C.BVS, C.TEST_SET))
-            {
-                ret = new LabPollHandler(client, entityId);
-            }
-            else
-            {
-                throw new AlmLabException("PollHandlerFactory: Unrecognized run type");
-            }
-
-            return ret;
+            return new LabPollHandler(client, entityId);
         }
     }
 }

@@ -188,17 +188,17 @@ namespace HpToolsLauncher.Common
                         {
                             if (state.Done)
                                 return;
-                            if (line.StartsWithIgnoreCase(PidMarker))
+                            if (line.StartsWithEx(PidMarker))
                             {
                                 state.ExecutorPid = int.Parse(line.Substring(PidMarker.Length));
                                 continue;
                             }
-                            if (line.StartsWithIgnoreCase(ExitMarker))
+                            if (line.StartsWithEx(ExitMarker))
                             {
                                 state.ExitCode = int.Parse(line.Substring(ExitMarker.Length));
                                 continue;
                             }
-                            if (line.StartsWithIgnoreCase(ErrorMarker))
+                            if (line.StartsWithEx(ErrorMarker))
                             {
                                 state.ScriptError = line.Substring(ErrorMarker.Length);
                                 continue;
@@ -324,7 +324,7 @@ namespace HpToolsLauncher.Common
                     {
                         string name = t.Name;
                         DateTime registered = DateTime.Parse((string)t.Definition.RegistrationInfo.Date);
-                        if (name.StartsWithIgnoreCase(TaskPrefix) && DateTime.Now - registered > StaleTaskAge)
+                        if (name.StartsWithEx(TaskPrefix) && DateTime.Now - registered > StaleTaskAge)
                             stale.Add(name);
                     }
                     catch (Exception)

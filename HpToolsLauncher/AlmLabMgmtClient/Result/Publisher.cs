@@ -26,9 +26,10 @@ using HpToolsLauncher.Common;
 
 namespace FTL.ALMLab.Result
 {
-    public abstract class Publisher(IClient client, string entityId, string runId, string nameSuffix) : HandlerBase(client, entityId, runId)
+    public abstract class Publisher(IClient client, string entityId, string runId, string nameSuffix, EntityType entityType) : HandlerBase(client, entityId, runId)
     {
         protected readonly string _nameSuffix = nameSuffix;
+        protected readonly EntityType _entityType = entityType;
 
         public async Task<TestSuites> Publish(string url, string domain, string project)
         {
@@ -39,7 +40,7 @@ namespace FTL.ALMLab.Result
             string entityName = await GetEntityName();
             if (testInstanceRun?.Any() == true)
             {
-                testSuites = new JUnitParser(_entityId).ToModel(testInstanceRun, entityName, url, domain, project);
+                testSuites = new JUnitParser(_entityId, _entityType).ToModel(testInstanceRun, entityName, url, domain, project);
             }
 
             return testSuites;

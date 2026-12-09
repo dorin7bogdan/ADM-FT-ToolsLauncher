@@ -127,7 +127,7 @@ namespace HpToolsLauncher
             _runHost = runHost;
 
             _almServer = qcServer.Trim().TrimEnd('/', '\\');
-            if (!_almServer.IsNullOrEmpty() && !_almServer.EndsWithIgnoreCase(_QCBIN))
+            if (!_almServer.IsNullOrEmpty() && !_almServer.EndsWithEx(_QCBIN))
                 _almServer += _QCBIN;
             _almUser = qcUser;
             _almPassword = qcPassword;
@@ -533,7 +533,7 @@ namespace HpToolsLauncher
                     var testSetFolder = testSet.TestSetFolder as ITestSetFolder;
                     try
                     {
-                        if (tempName.EqualsIgnoreCase(testSuiteName) && testSetFolder.NodeID == tsFolder.NodeID)
+                        if (tempName.EqualsEx(testSuiteName) && testSetFolder.NodeID == tsFolder.NodeID)
                         {
                             targetTestSet = testSet;
                             break;
@@ -699,8 +699,8 @@ namespace HpToolsLauncher
                     ITSTest test = tests[index];
 
                     bool nameMatches = !_nameToFilterBy.IsNullOrWhiteSpace() &&
-                                       (test.Name.ContainsIgnoreCase(_nameToFilterBy) ||
-                                        test.TestName.ContainsIgnoreCase(_nameToFilterBy));
+                                       (test.Name.ContainsEx(_nameToFilterBy) ||
+                                        test.TestName.ContainsEx(_nameToFilterBy));
 
                     bool statusMatches = _statusesToFilterBy.Count > 0 && ListContainsTest(testsFilteredByStatus, test);
 
@@ -972,7 +972,7 @@ namespace HpToolsLauncher
         private string GetTestType(dynamic currentTest)
         {
             string testType = currentTest.Test.Type;
-            return testType.EqualsIgnoreCase("SERVICE-TEST") ? TestType.ST.ToString() : TestType.QTP.ToString();
+            return testType.EqualsEx("SERVICE-TEST") ? TestType.ST.ToString() : TestType.QTP.ToString();
         }
 
         // ------------------------- Run tests and update test results --------------------------------

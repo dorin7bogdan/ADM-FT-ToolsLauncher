@@ -12,21 +12,16 @@
 using FTL.ALMLab.SDK.Handler;
 using FTL.ALMLab.SDK.Interface;
 using FTL.ALMLab.SDK.Util;
-using HpToolsLauncher.Common;
 
 namespace FTL.ALMLab.SDK.Factory
 {
-    using C = Constants;
     public class RunHandlerFactory
     {
-        public RunHandler Create(IClient client, string runType, string entityId)
+        public RunHandler Create(IClient client, string entityId, EntityType entityType)
         {
-            return runType switch
-            {
-                C.BVS => new BvsRunHandler(client, entityId),
-                C.TEST_SET => new TestSetRunHandler(client, entityId),
-                _ => throw new AlmLabException($"RunHandlerFactory: Run type {runType} is Not Implemented")
-            };
+            return entityType == EntityType.BVS ?
+                new BvsRunHandler(client, entityId) :
+                new TestSetRunHandler(client, entityId);
         }
     }
 }

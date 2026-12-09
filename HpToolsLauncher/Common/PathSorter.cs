@@ -76,7 +76,7 @@ namespace HpToolsLauncher.Common
                 // 2) Sort test sets (leaves)
                 IEnumerable<TestSetItem> sortedLeaves;
 
-                if (orderByCriteria.EqualsIgnoreCase("id"))
+                if (orderByCriteria.EqualsEx("id"))
                     sortedLeaves = _leaves.OrderBy(l => l.ID);
                 else
                     sortedLeaves = _leaves.OrderBy(l => l.Name, StringComparer.OrdinalIgnoreCase);

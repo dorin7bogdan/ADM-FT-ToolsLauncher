@@ -88,17 +88,17 @@ namespace HpToolsLauncher
 
         private static XAttribute GetAttribute(XElement x, XName attributeName)
         {
-            return x.Attributes().FirstOrDefault(a => a.Name.Namespace == attributeName.Namespace && a.Name.LocalName.EqualsIgnoreCase(attributeName.LocalName));
+            return x.Attributes().FirstOrDefault(a => a.Name.Namespace == attributeName.Namespace && a.Name.LocalName.EqualsEx(attributeName.LocalName));
         }
 
         private static XElement GetElement(XElement x, XName eName)
         {
-            return x.Elements().FirstOrDefault(a => a.Name.Namespace == eName.Namespace && a.Name.LocalName.EqualsIgnoreCase(eName.LocalName));
+            return x.Elements().FirstOrDefault(a => a.Name.Namespace == eName.Namespace && a.Name.LocalName.EqualsEx(eName.LocalName));
         }
 
         private static IEnumerable<XElement> GetElements(XElement x, XName eName)
         {
-            return x.Elements().Where(a => a.Name.Namespace == eName.Namespace && a.Name.LocalName.EqualsIgnoreCase(eName.LocalName));
+            return x.Elements().Where(a => a.Name.Namespace == eName.Namespace && a.Name.LocalName.EqualsEx(eName.LocalName));
         }
 
         public static List<TestInfo> Parse(string mtbxFileName, Dictionary<string, string> jenkinsEnvironmentVars, string testGroupName)
