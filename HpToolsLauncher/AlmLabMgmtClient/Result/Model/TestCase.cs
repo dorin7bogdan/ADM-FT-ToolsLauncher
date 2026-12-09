@@ -62,6 +62,9 @@ namespace FTL.ALMLab.Result.Model
         [XmlAttribute(AttributeName = "id")]
         public string Id { get; set; }
 
+        [XmlAttribute(AttributeName = "run-id")]
+        public string RunId { get; set; }
+
         [XmlAttribute(AttributeName = "assertions")]
         public string Assertions { get; set; }
 

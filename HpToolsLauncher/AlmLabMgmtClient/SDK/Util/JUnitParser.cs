@@ -14,6 +14,8 @@ using FTL.ALMLab.SDK.Util;
 using HpToolsLauncher.Common;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 
 namespace AlmLabMgmtClient.SDK.Util
 {
@@ -24,6 +26,7 @@ namespace AlmLabMgmtClient.SDK.Util
         private const string TEST_SUBTYPE = "test-subtype";
         private const string TESTCYCL_ID = "testcycl-id";
         private const string TEST_CONFIG_NAME = "test-config-name";
+        private const string RUN_ID = "run-id";
         private const string DURATION = "duration";
         private const string START_EXEC_TIME = "start-exec-time";
         private const string START_EXEC_DATE = "start-exec-date";
@@ -34,30 +37,22 @@ namespace AlmLabMgmtClient.SDK.Util
 
         public TestSuites ToModel(IList<IDictionary<string, string>> testInstanceRuns, string entityName, string url, string domain, string project)
         {
-            var testSuites = BuildTestSuitesFromInstanceRuns(testInstanceRuns, entityName, url, domain, project);
-
-            return CreateTestSuites(testSuites);
-        }
-
-        private TestSuites CreateTestSuites(IDictionary<string, TestSuite> suitesById)
-        {
             TestSuites res = new();
-            List<TestSuite> testsuites = res.ListOfTestSuites;
-            suitesById.Values.ForEach(testsuites.Add);
+            BuildTestSuitesFromInstanceRuns(testInstanceRuns, res.ListOfTestSuites, entityName, url, domain, project);
             return res;
         }
 
-        private IDictionary<string, TestSuite> BuildTestSuitesFromInstanceRuns(IList<IDictionary<string, string>> testInstanceRuns, string entityName, string url, string domain, string project)
+        private void BuildTestSuitesFromInstanceRuns(IList<IDictionary<string, string>> testInstanceRuns, List<TestSuite> testSuites, string entityName, string url, string domain, string project)
         {
-            Dictionary<string, TestSuite> suitesById = [];
-            foreach (var testInstanceRun in testInstanceRuns)
+            if (testInstanceRuns.IsNullOrEmpty())
             {
-                string suiteId = entityType == EntityType.BVS ? GetValue(testInstanceRun, TESTSET_ID) : entityId;
-                if (suiteId.IsNullOrWhiteSpace())
-                {
-                    suiteId = entityId;
-                }
+                return;
+            }
 
+            Dictionary<string, TestSuite> suitesById = [];
+            foreach (var testInstanceRun in testInstanceRuns.OrderBy(GetRunIdSortKey))
+            {
+                string suiteId = GetSuiteId(testInstanceRun);
                 if (!suitesById.TryGetValue(suiteId, out TestSuite testsuite))
                 {
                     testsuite = new()
@@ -66,30 +61,48 @@ namespace AlmLabMgmtClient.SDK.Util
                         AlmLabEntityName = GetEntityName(testInstanceRun, entityName)
                     };
                     suitesById.Add(suiteId, testsuite);
+                    testSuites.Add(testsuite);
                 }
                 testsuite.ListOfTestCases.Add(GetTestCase(testInstanceRun, entityName, url, domain, project));
             }
-            return suitesById;
         }
+
+        private string GetSuiteId(IDictionary<string, string> run)
+        {
+            if (entityType == EntityType.BVS)
+            {
+                string testSetId = GetValue(run, TESTSET_ID);
+                if (!testSetId.IsNullOrWhiteSpace())
+                {
+                    return testSetId;
+                }
+            }
+            return entityId;
+        }
+
+        private static long GetRunIdSortKey(IDictionary<string, string> run) =>
+            long.TryParse(GetValue(run, RUN_ID), NumberStyles.Integer, CultureInfo.InvariantCulture, out long runId) ? runId : long.MaxValue;
 
         private TestCase GetTestCase(IDictionary<string, string> entity, string entityName, string url, string domain, string project)
         {
             string reportUrl = TestCaseStatusUpdater.GetTestInstanceRunUrl(entity, url, domain, project);
-            TestCase tc = new TestCase
+            string runId = GetValue(entity, RUN_ID);
+            string subtype = GetValue(entity, TEST_SUBTYPE);
+            TestCase tc = new()
             {
                 Classname = GetTestCaseXmlName(entity, entityName),
                 Name = GetTestName(entity),
                 Id = GetValue(entity, TESTCYCL_ID),
+                RunId = runId,
                 Time = GetTime(entity),
                 StartExecDateTime = GetTimestamp(entity),
-                Type = entity[TEST_SUBTYPE],
+                Type = subtype,
                 Report = reportUrl
             };
             TestCaseStatusUpdater.Update(tc, entity, url, domain, project);
 
             List<string> details = [];
-            AddDetail(details, "Test subtype", GetValue(entity, TEST_SUBTYPE));
-            AddDetail(details, "Run ID", GetValue(entity, "run-id"));
+            AddDetail(details, "Test subtype", subtype);
             AddDetail(details, "ALM test run", reportUrl);
             if (details.Count > 0)
             {
@@ -167,8 +180,6 @@ namespace AlmLabMgmtClient.SDK.Util
         private static class TestCaseStatusUpdater
         {
             private const string STATUS = "status";
-            private const string RUN_ID = "run-id";
-
             public static void Update(TestCase testcase, IDictionary<string, string> entity, string url, string domain, string project)
             {
                 entity.TryGetValue(STATUS, out string status);
