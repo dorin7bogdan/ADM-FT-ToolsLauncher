@@ -9,9 +9,9 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 
-namespace FTL.ALMLab.SDK.Request
+namespace FTL.AlmLab.SDK.Request
 {
     public class GetTestSetRequest(IClient client, string testSetId) : GetRequestBase(client)
     {

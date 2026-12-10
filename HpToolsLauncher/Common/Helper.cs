@@ -30,6 +30,8 @@
  * ___________________________________________________________________
  */
 
+using HpToolsLauncher.Properties;
+using Microsoft.Win32;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -39,8 +41,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Xml;
-using HpToolsLauncher.Properties;
-using Microsoft.Win32;
 
 namespace HpToolsLauncher.Common
 {
@@ -141,7 +141,7 @@ namespace HpToolsLauncher.Common
             if (installtionPath == null)
             {
                 ConsoleWriter.WriteErrLine(string.Format(Resources.LoadRunnerNotInstalled, Environment.MachineName));
-                Environment.Exit((int) Launcher.ExitCodeEnum.Aborted);
+                Environment.Exit((int)Launcher.ExitCodeEnum.Aborted);
             }
 
             installtionPath = Path.Combine(installtionPath, BIN);
@@ -151,7 +151,7 @@ namespace HpToolsLauncher.Common
             {
                 //resource!
                 ConsoleWriter.WriteErrLine($"cannot locate {assemblyName}.dll in installation directory");
-                Environment.Exit((int) Launcher.ExitCodeEnum.Aborted);
+                Environment.Exit((int)Launcher.ExitCodeEnum.Aborted);
             }
             else
             {
@@ -168,7 +168,7 @@ namespace HpToolsLauncher.Common
                     else
                     {
                         ConsoleWriter.WriteErrLine(string.Format(Resources.HPToolsAssemblyResolverWrongVersion, Environment.MachineName));
-                        Environment.Exit((int) Launcher.ExitCodeEnum.Aborted);
+                        Environment.Exit((int)Launcher.ExitCodeEnum.Aborted);
                     }
                 }
                 else
@@ -210,7 +210,8 @@ namespace HpToolsLauncher.Common
         public static bool FileExists(string filePath)
         {
             bool isFileValid = true;
-            if (!File.Exists(filePath)) {
+            if (!File.Exists(filePath))
+            {
                 ConsoleWriter.WriteLine($"Error: File not found: '{filePath}'");
                 isFileValid = false;
                 Launcher.ExitCode = Launcher.ExitCodeEnum.Failed;
@@ -392,7 +393,7 @@ namespace HpToolsLauncher.Common
         static void WalkDirectoryTree(DirectoryInfo root, ref List<string> results)
         {
             FileInfo[] files = null;
-            
+
             // First, process all the files directly under this folder
             try
             {
@@ -635,7 +636,7 @@ namespace HpToolsLauncher.Common
                     }
                     else if (finalState == TestState.Failed)
                     {
-                        runDesc.FailureDesc = desc; 
+                        runDesc.FailureDesc = desc;
                     }
                 }
 
@@ -815,7 +816,8 @@ namespace HpToolsLauncher.Common
         #endregion
     }
 
-    public class Stopper {
+    public class Stopper
+    {
         private readonly int _milliSeconds;
 
         public Stopper(int milliSeconds)

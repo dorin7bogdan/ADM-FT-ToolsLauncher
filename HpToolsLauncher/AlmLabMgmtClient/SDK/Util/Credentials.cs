@@ -11,7 +11,7 @@
 
 using HpToolsLauncher.Common;
 
-namespace FTL.ALMLab.SDK.Util
+namespace FTL.AlmLab.SDK.Util
 {
     public class Credentials
     {

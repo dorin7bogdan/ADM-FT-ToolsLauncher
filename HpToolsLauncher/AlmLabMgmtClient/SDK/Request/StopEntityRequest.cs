@@ -9,10 +9,10 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 using System.Collections.Generic;
 
-namespace FTL.ALMLab.SDK.Request
+namespace FTL.AlmLab.SDK.Request
 {
     public class StopEntityRequest(IClient client, string runId) : PostRequest(client, runId)
     {

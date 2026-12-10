@@ -9,15 +9,15 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Request;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Request;
+using FTL.AlmLab.SDK.Util;
 using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Handler
+namespace FTL.AlmLab.SDK.Handler
 {
     public class EventLogHandler(IClient client, string timeslotId) : HandlerBase(client, timeslotId)
     {
@@ -45,7 +45,7 @@ namespace FTL.ALMLab.SDK.Handler
                 }
                 ok = true;
             }
-            catch(ThreadInterruptedException)
+            catch (ThreadInterruptedException)
             {
                 throw;
             }

@@ -138,7 +138,7 @@ namespace HpToolsLauncher.Common
             }
         }
 
-        public TestInfo(string testPath, string testName): this(testPath)
+        public TestInfo(string testPath, string testName) : this(testPath)
         {
             _testName = testName;
         }
@@ -148,7 +148,7 @@ namespace HpToolsLauncher.Common
             _testGroup = testGroup;
         }
 
-        public TestInfo(string testPath, string testName, string testGroup, string testId): this(testPath, testName, testGroup)
+        public TestInfo(string testPath, string testName, string testGroup, string testId) : this(testPath, testName, testGroup)
         {
             TestId = testId;
         }

@@ -29,14 +29,14 @@
  * limitations under the License.
  * ___________________________________________________________________
  */
+using HpToolsLauncher.Common;
+using HpToolsLauncher.Interfaces;
+using HpToolsLauncher.Properties;
 using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Threading;
-using HpToolsLauncher.Common;
-using HpToolsLauncher.Interfaces;
-using HpToolsLauncher.Properties;
 
 namespace HpToolsLauncher
 {

@@ -9,15 +9,15 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Util;
 using HpToolsLauncher.Common;
 using System.Collections.Generic;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Request
+namespace FTL.AlmLab.SDK.Request
 {
     using C = Constants;
     public abstract class PostRequestBase(IClient client) : RequestBase(client)

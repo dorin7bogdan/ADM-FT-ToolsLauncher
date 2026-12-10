@@ -9,12 +9,12 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Util
+namespace FTL.AlmLab.SDK.Util
 {
     public class ConsoleLogger(bool isDebug) : ILogger
     {

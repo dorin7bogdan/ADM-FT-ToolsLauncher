@@ -9,7 +9,7 @@
  * The information contained herein is subject to change without notice.
  */
 
-namespace FTL.ALMLab.SDK.Util
+namespace FTL.AlmLab.SDK.Util
 {
     public enum EntityType
     {

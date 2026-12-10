@@ -71,7 +71,7 @@ namespace HpToolsLauncher.Common
                 }
                 catch (DllNotFoundException)
                 {
-                    
+
                 }
             }
 
@@ -91,7 +91,7 @@ namespace HpToolsLauncher.Common
             }
             catch (DllNotFoundException)
             {
-                EncodeUtilsWrapD.UnprotectBSTRFromBase64(protectedData, out result,true);
+                EncodeUtilsWrapD.UnprotectBSTRFromBase64(protectedData, out result, true);
             }
 
             return result;

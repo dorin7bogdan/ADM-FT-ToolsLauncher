@@ -9,11 +9,11 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Handler;
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK.Handler;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Util;
 
-namespace FTL.ALMLab.SDK.Factory
+namespace FTL.AlmLab.SDK.Factory
 {
     public class RunHandlerFactory
     {

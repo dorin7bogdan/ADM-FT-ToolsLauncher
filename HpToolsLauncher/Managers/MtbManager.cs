@@ -30,16 +30,16 @@
  * ___________________________________________________________________
  */
 
+using HpToolsLauncher.Common;
+using HpToolsLauncher.Properties;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using HpToolsLauncher.Common;
-using HpToolsLauncher.Properties;
 //using UFT.Runner.Properties;
 
 namespace HpToolsLauncher
 {
-    public class MtbManager 
+    public class MtbManager
     {
         public delegate IEnumerable<string> GetContentDelegate();
         private const string MtbSectionKey = "Files";

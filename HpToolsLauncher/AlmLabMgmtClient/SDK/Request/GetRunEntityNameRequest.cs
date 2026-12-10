@@ -9,10 +9,9 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Request;
+using FTL.AlmLab.SDK.Interface;
 
-namespace AlmLabMgmtClient.SDK.Request
+namespace FTL.AlmLab.SDK.Request
 {
     public class GetRunEntityNameRequest(IClient client, string suffix) : GetRequestBase(client)
     {

@@ -9,12 +9,12 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK.Util;
 using System;
 using System.Net;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Interface
+namespace FTL.AlmLab.SDK.Interface
 {
     public interface IClient
     {
@@ -30,7 +30,7 @@ namespace FTL.ALMLab.SDK.Interface
                 string url,
                 WebHeaderCollection headers = null,
                 string body = null,
-                ResourceAccessLevel resourceAccessLevel =  ResourceAccessLevel.PUBLIC,
+                ResourceAccessLevel resourceAccessLevel = ResourceAccessLevel.PUBLIC,
                 bool logUrl = true);
 
         Task<Response> HttpPut(

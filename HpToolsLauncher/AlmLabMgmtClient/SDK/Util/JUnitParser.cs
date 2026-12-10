@@ -9,15 +9,14 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.Result.Model;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.Result.Model;
 using HpToolsLauncher.Common;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
-namespace AlmLabMgmtClient.SDK.Util
+namespace FTL.AlmLab.SDK.Util
 {
     public class JUnitParser(string entityId, EntityType entityType)
     {

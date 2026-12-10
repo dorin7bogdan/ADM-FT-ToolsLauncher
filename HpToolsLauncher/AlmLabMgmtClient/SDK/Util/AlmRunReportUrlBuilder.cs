@@ -9,14 +9,14 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Request;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Request;
 using HpToolsLauncher.Common;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Util
+namespace FTL.AlmLab.SDK.Util
 {
     public class AlmRunReportUrlBuilder
     {

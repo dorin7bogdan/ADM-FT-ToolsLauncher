@@ -161,7 +161,7 @@ namespace HpToolsLauncher
             return retval;
         }
 
-        public static Dictionary<string, Dictionary<string,string>> LoadIniFileAsDictionary(string strFileName)
+        public static Dictionary<string, Dictionary<string, string>> LoadIniFileAsDictionary(string strFileName)
         {
             Dictionary<string, Dictionary<string, string>> retVal = [];
             IniManager man = new(strFileName);

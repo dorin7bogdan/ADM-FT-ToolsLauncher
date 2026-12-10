@@ -30,6 +30,9 @@
  * ___________________________________________________________________
  */
 
+using HpToolsLauncher.Common;
+using HpToolsLauncher.Properties;
+using HpToolsLauncher.TestRunners;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -38,9 +41,6 @@ using System.Reflection;
 using System.Text;
 using System.Xml.Linq;
 using System.Xml.Schema;
-using HpToolsLauncher.Common;
-using HpToolsLauncher.Properties;
-using HpToolsLauncher.TestRunners;
 
 namespace HpToolsLauncher
 {
@@ -116,7 +116,7 @@ namespace HpToolsLauncher
                     return null;
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 ConsoleWriter.WriteException("Mtbx file read error", ex);
                 return null;

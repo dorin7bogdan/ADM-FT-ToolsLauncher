@@ -37,7 +37,7 @@ namespace HpToolsLauncher.Common
     public class RunAsUser(string username, string encryptedPassword)
     {
         public string Username => username;
-        
+
         // decrypted password, passed as SecureString
         public SecureString SecurePassword => ConvertToSecureString(Encrypter.Decrypt(encryptedPassword));
 

@@ -57,7 +57,7 @@ namespace HpToolsLauncher.Common
             get { return _type; }
             set { _type = value; }
         }
-        
+
 
         /// <summary>
         /// parses the value string and returns an object of the specified type.
@@ -70,7 +70,7 @@ namespace HpToolsLauncher.Common
             switch (this.Type.ToLower())
             {
                 case "int":
-                
+
                     int v;
                     ok = int.TryParse(this.Value, out v);
                     if (ok)
@@ -94,7 +94,7 @@ namespace HpToolsLauncher.Common
 
                     break;
                 case "double":
-                
+
                     double v2;
                     ok = double.TryParse(this.Value, out v2);
                     if (ok)
@@ -106,7 +106,7 @@ namespace HpToolsLauncher.Common
                 case "date":
                     DateTime v3;
                     ok = DateTime.TryParseExact(this.Value,
-                        new string[] {  
+                        new string[] {
                                             "yyyy-MM-ddTHH:mm:ss",
                                             "dd/MM/yyyy HH:mm:ss.fff",
                                             "dd/M/yyyy HH:mm:ss.fff",

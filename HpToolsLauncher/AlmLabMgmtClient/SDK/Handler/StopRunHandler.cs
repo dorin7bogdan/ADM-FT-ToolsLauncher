@@ -9,10 +9,10 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Request;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Request;
 
-namespace FTL.ALMLab.SDK.Handler
+namespace FTL.AlmLab.SDK.Handler
 {
     public class StopRunHandler(IClient client, string runId) : HandlerBase(client, null, runId)
     {

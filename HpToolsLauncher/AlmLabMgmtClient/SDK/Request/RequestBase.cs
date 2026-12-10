@@ -9,13 +9,13 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 using System;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Request
+namespace FTL.AlmLab.SDK.Request
 {
     public abstract class RequestBase : IRequest
     {

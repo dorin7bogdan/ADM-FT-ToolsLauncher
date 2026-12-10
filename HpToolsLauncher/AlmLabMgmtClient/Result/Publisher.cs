@@ -9,22 +9,20 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Handler;
-using FTL.ALMLab.SDK.Request;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Linq;
-using FTL.ALMLab.Result.Model;
-using FTL.ALMLab.SDK.Util;
-using System;
-using FTL.ALMLab.SDK;
-using AlmLabMgmtClient.SDK.Request;
-using AlmLabMgmtClient.SDK.Util;
-using System.Threading;
+using FTL.AlmLab.Result.Model;
+using FTL.AlmLab.SDK;
+using FTL.AlmLab.SDK.Handler;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Request;
+using FTL.AlmLab.SDK.Util;
 using HpToolsLauncher.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
-namespace FTL.ALMLab.Result
+namespace FTL.AlmLab.Result
 {
     public abstract class Publisher(IClient client, string entityId, string runId, string nameSuffix, EntityType entityType) : HandlerBase(client, entityId, runId)
     {

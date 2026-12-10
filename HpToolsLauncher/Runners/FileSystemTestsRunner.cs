@@ -30,6 +30,11 @@
  * ___________________________________________________________________
  */
 
+using HpToolsLauncher.Common;
+using HpToolsLauncher.Interfaces;
+using HpToolsLauncher.Properties;
+using HpToolsLauncher.RTS;
+using HpToolsLauncher.TestRunners;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -37,11 +42,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Reflection;
 using System.Threading.Tasks;
-using HpToolsLauncher.Properties;
-using HpToolsLauncher.TestRunners;
-using HpToolsLauncher.RTS;
-using HpToolsLauncher.Common;
-using HpToolsLauncher.Interfaces;
 
 namespace HpToolsLauncher
 {

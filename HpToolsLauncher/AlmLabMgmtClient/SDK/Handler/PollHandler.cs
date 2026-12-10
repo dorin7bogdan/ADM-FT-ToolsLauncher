@@ -11,11 +11,11 @@
  * 
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Handler
+namespace FTL.AlmLab.SDK.Handler
 {
     public abstract class PollHandler(IClient client, string entityId) : HandlerBase(client, entityId)
     {

@@ -9,10 +9,10 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK.Util;
 using HpToolsLauncher.Common;
 
-namespace FTL.ALMLab.SDK
+namespace FTL.AlmLab.SDK
 {
     using C = Constants;
     public class RunResponse

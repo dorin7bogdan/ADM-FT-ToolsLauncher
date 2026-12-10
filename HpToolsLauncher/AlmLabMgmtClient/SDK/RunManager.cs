@@ -9,14 +9,14 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.Result;
-using FTL.ALMLab.Result.Model;
-using FTL.ALMLab.SDK.Auth;
-using FTL.ALMLab.SDK.Factory;
-using FTL.ALMLab.SDK.Handler;
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Request;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.Result;
+using FTL.AlmLab.Result.Model;
+using FTL.AlmLab.SDK.Auth;
+using FTL.AlmLab.SDK.Factory;
+using FTL.AlmLab.SDK.Handler;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Request;
+using FTL.AlmLab.SDK.Util;
 using HpToolsLauncher.Common;
 using System;
 using System.Collections.Generic;
@@ -25,7 +25,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK
+namespace FTL.AlmLab.SDK
 {
     using C = Constants;
     public class RunManager(RestClient client, Args args, string fullPathRptLink = null)

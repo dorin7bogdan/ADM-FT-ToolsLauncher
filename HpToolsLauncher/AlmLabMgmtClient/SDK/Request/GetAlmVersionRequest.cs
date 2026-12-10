@@ -9,12 +9,11 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK.Interface;
 using HpToolsLauncher.Common;
 using System.Net;
 
-namespace FTL.ALMLab.SDK.Request
+namespace FTL.AlmLab.SDK.Request
 {
     using C = Constants;
     public class GetAlmVersionRequest(IClient client) : GetRequestBase(client)
@@ -25,7 +24,7 @@ namespace FTL.ALMLab.SDK.Request
 
         protected override string Url => _client.ServerUrl.AppendSuffix(Suffix);
 
-        protected override WebHeaderCollection Headers => 
+        protected override WebHeaderCollection Headers =>
             new()
             {
                 { HttpRequestHeader.ContentType, C.APP_XML },

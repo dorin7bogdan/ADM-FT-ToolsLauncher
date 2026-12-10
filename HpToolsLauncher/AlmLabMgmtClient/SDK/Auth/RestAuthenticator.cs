@@ -9,8 +9,7 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK.Interface;
 using HpToolsLauncher.Common;
 using System;
 using System.Net;
@@ -19,7 +18,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace FTL.ALMLab.SDK.Auth
+namespace FTL.AlmLab.SDK.Auth
 {
     using C = Constants;
     public class RestAuthenticator : IAuthenticator
@@ -73,7 +72,7 @@ namespace FTL.ALMLab.SDK.Auth
 
             // issue a post request so that cookies relevant to the QC Session will be added to the RestClient
             Response res = await client.HttpPost(
-                client.ServerUrl.AppendSuffix(SESSION_ENDPOINT), 
+                client.ServerUrl.AppendSuffix(SESSION_ENDPOINT),
                 headers,
                 $"<session-parameters><client-type></client-type></session-parameters>");
             bool ok = res.IsOK;

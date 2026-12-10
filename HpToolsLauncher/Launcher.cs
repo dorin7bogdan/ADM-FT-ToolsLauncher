@@ -30,17 +30,17 @@
  * ___________________________________________________________________
  */
 
+using HpToolsLauncher.Common;
+using HpToolsLauncher.Interfaces;
+using HpToolsLauncher.Properties;
+using HpToolsLauncher.RTS;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
-using HpToolsLauncher.Properties;
-using HpToolsLauncher.Common;
-using HpToolsLauncher.RTS;
-using System.IO;
 using System.Text.RegularExpressions;
-using System.Globalization;
-using HpToolsLauncher.Interfaces;
 
 namespace HpToolsLauncher
 {
@@ -168,9 +168,9 @@ namespace HpToolsLauncher
             ALM_DOMAIN,
             ALM_PROJECT
         ];
-        private static readonly string[] requiredAlmApiKeyParams = [ ALM_API_KEY_SECRET_BASIC_AUTH, ALM_API_KEY_SECRET ]; // if SSO then one ApiKey param is required
+        private static readonly string[] requiredAlmApiKeyParams = [ALM_API_KEY_SECRET_BASIC_AUTH, ALM_API_KEY_SECRET]; // if SSO then one ApiKey param is required
 
-        private readonly char[] _comma_semicolon = [',',';'];
+        private readonly char[] _comma_semicolon = [',', ';'];
         private readonly char[] _semicolon = [';'];
         private readonly char[] _space_backslash = [' ', '\\'];
 
@@ -1093,7 +1093,8 @@ namespace HpToolsLauncher
                 catch (Exception ex)
                 {
                     ConsoleWriter.WriteLine(string.Format(Resources.LauncherRunnerDisposeError, ex.Message));
-                };
+                }
+                ;
             }
         }
 

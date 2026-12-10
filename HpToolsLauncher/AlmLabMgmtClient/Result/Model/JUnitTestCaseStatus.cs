@@ -9,7 +9,7 @@
  * The information contained herein is subject to change without notice.
  */
 
-namespace FTL.ALMLab.Result.Model
+namespace FTL.AlmLab.Result.Model
 {
     public static class JUnitTestCaseStatus
     {

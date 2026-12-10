@@ -53,7 +53,7 @@ namespace HpToolsLauncher.Common
 
         private static bool SetNewConsoleMode(IntPtr consoleHandle, uint consoleMode)
         {
-// set the new mode
+            // set the new mode
             if (!SetConsoleMode(consoleHandle, consoleMode))
             {
                 // ERROR: Unable to set console mode

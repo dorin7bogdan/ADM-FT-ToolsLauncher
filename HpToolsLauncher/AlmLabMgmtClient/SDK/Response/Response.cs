@@ -12,7 +12,7 @@
 using HpToolsLauncher.Common;
 using System.Net;
 
-namespace FTL.ALMLab.SDK
+namespace FTL.AlmLab.SDK
 {
     public class Response
     {

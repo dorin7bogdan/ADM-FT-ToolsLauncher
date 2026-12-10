@@ -32,7 +32,7 @@
 
 namespace HpToolsLauncher.Common
 {
-    public class UftProps (bool leaveUftOpenIfVisible, DigitalLab digitalLab, UftRunMode? uftRunMode = null, bool useUftLicense = false)
+    public class UftProps(bool leaveUftOpenIfVisible, DigitalLab digitalLab, UftRunMode? uftRunMode = null, bool useUftLicense = false)
     {
         private readonly UftRunMode? _uftRunMode = uftRunMode;
         private readonly DigitalLab _digitalLab = digitalLab;
@@ -42,6 +42,6 @@ namespace HpToolsLauncher.Common
         public UftRunMode? UftRunMode => _uftRunMode;
         public DigitalLab DigitalLab => _digitalLab;
         public bool UseUftLicense => _useUftLicense;
-        public bool LeaveUftOpenIfVisible => _leaveUftOpenIfVisible; 
+        public bool LeaveUftOpenIfVisible => _leaveUftOpenIfVisible;
     }
 }

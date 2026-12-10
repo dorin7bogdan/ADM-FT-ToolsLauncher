@@ -9,9 +9,9 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 
-namespace FTL.ALMLab.SDK.Handler
+namespace FTL.AlmLab.SDK.Handler
 {
     public abstract class HandlerBase
     {

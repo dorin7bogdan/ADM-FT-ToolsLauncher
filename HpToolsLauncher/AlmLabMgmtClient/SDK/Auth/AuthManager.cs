@@ -9,10 +9,10 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Auth
+namespace FTL.AlmLab.SDK.Auth
 {
     public sealed class AuthManager
     {

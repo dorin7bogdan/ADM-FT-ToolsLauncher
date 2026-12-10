@@ -11,7 +11,7 @@
 
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.SDK.Interface
+namespace FTL.AlmLab.SDK.Interface
 {
     public interface IRequest
     {

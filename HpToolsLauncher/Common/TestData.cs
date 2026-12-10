@@ -34,13 +34,13 @@ namespace HpToolsLauncher.Common
 {
     public class TestData
     {
-        public TestData(string tests,string id)
+        public TestData(string tests, string id)
         {
             this.Tests = tests;
             this.Id = id;
         }
 
-        public string Tests{get;set;}
+        public string Tests { get; set; }
         public string Id { get; set; }
         public string ReportPath { get; set; }
 

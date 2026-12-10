@@ -30,20 +30,20 @@
  * ___________________________________________________________________
  */
 
-using System;
-using System.Linq;
-using System.IO;
-using System.Xml;
-using QTObjectModelLib;
-using Resources = HpToolsLauncher.Properties.Resources;
-using System.Threading;
-using System.Diagnostics;
-using System.Collections.Generic;
-using HpToolsLauncher.TestRunners;
 using HpToolsLauncher.Common;
-using static HpToolsLauncher.Common.McConnectionInfo;
 using HpToolsLauncher.Interfaces;
+using HpToolsLauncher.TestRunners;
+using QTObjectModelLib;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
+using System.Xml;
+using static HpToolsLauncher.Common.McConnectionInfo;
+using Resources = HpToolsLauncher.Properties.Resources;
 
 namespace HpToolsLauncher
 {
@@ -57,7 +57,7 @@ namespace HpToolsLauncher
         // Setting keys for mobile
         private const string MOBILE_HOST_ADDRESS = "ALM_MobileHostAddress";
         private const string MOBILE_HOST_PORT = "ALM_MobileHostPort";
-        private const string MOBILE_USER   = "ALM_MobileUserName";
+        private const string MOBILE_USER = "ALM_MobileUserName";
         private const string MOBILE_PASSWORD = "ALM_MobilePassword";
         private const string MOBILE_TENANT = "EXTERNAL_MobileTenantId";
         private const string MOBILE_WORKSPACEID = "EXTERNAL_MobileWorkspaceId";
@@ -65,7 +65,7 @@ namespace HpToolsLauncher
         private const string MOBILE_SECRET_KEY = "EXTERNAL_MobileSecretKey";
         private const string MOBILE_AUTH_TYPE = "EXTERNAL_MobileAuthType";
         private const string MOBILE_USE_SSL = "ALM_MobileUseSSL";
-        private const string MOBILE_USE_PROXY= "MobileProxySetting_UseProxy";
+        private const string MOBILE_USE_PROXY = "MobileProxySetting_UseProxy";
         private const string MOBILE_PROXY_SETTING_ADDRESS = "MobileProxySetting_Address";
         private const string MOBILE_PROXY_SETTING_PORT = "MobileProxySetting_Port";
         private const string MOBILE_PROXY_SETTING_AUTHENTICATION = "MobileProxySetting_Authentication";
@@ -288,21 +288,21 @@ namespace HpToolsLauncher
                 {
                     errorReason += $"\n{Resources.QtpNotLaunchedError_PossibleSolution_RegModellib}";
                 }
-                    
+
                 runDesc.TestState = TestState.Error;
                 runDesc.ReportLocation = string.Empty;
                 runDesc.ErrorDesc = errorReason;
                 return runDesc;
             }
 
-/*          if (_qtpApplication.Test != null && _qtpApplication.Test.Modified)
-            {
-                var message = Resources.QtpNotLaunchedError;
-                errorReason = message;
-                runDesc.TestState = TestState.Error;
-                runDesc.ErrorDesc = errorReason;
-                return runDesc;
-            }*/
+            /*          if (_qtpApplication.Test != null && _qtpApplication.Test.Modified)
+                        {
+                            var message = Resources.QtpNotLaunchedError;
+                            errorReason = message;
+                            runDesc.TestState = TestState.Error;
+                            runDesc.ErrorDesc = errorReason;
+                            return runDesc;
+                        }*/
 
             _qtpApplication.UseLicenseOfType(_useUftLicense ? tagUnifiedLicenseType.qtUnifiedFunctionalTesting : tagUnifiedLicenseType.qtNonUnified);
 
@@ -364,7 +364,7 @@ namespace HpToolsLauncher
                     Thread.Sleep(1000);
                 }
             } while (moveDirRetry < maxMoveDirRetry);
-            
+
             if (dirMoved)
             {
                 // 2. move directory "path\to\tests\GUITest1\tmp_ddMMyyyyHHmmssfff\Report" to "path\to\tests\GUITest1\Report123"

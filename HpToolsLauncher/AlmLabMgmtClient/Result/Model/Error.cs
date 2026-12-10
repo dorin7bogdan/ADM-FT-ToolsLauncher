@@ -30,7 +30,7 @@ using System.Xml.Serialization;
 * 
 * 
 */
-namespace FTL.ALMLab.Result.Model
+namespace FTL.AlmLab.Result.Model
 {
     [XmlRoot(ElementName = "error")]
     public class Error

@@ -335,7 +335,7 @@ namespace HpToolsLauncher.ParallelRunner
 
                 if (type == EnvironmentType.MOBILE)
                 {
-                    environment.mobile = ParseMobileEnvironment(env) ?? 
+                    environment.mobile = ParseMobileEnvironment(env) ??
                         throw new ParallelRunnerConfigurationException($"Invalid mobile configuration provided: {env}");
                 }
                 else if (type == EnvironmentType.WEB)

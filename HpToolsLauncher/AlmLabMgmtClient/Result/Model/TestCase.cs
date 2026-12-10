@@ -36,7 +36,7 @@ using System.Xml.Serialization;
  * </complexType>
  * 
  */
-namespace FTL.ALMLab.Result.Model
+namespace FTL.AlmLab.Result.Model
 {
     [XmlRoot(ElementName = "testcase")]
     public class TestCase

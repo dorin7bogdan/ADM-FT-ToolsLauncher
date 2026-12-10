@@ -9,16 +9,16 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK;
-using FTL.ALMLab.SDK.Interface;
-using FTL.ALMLab.SDK.Request;
-using FTL.ALMLab.SDK.Util;
+using FTL.AlmLab.SDK;
+using FTL.AlmLab.SDK.Interface;
+using FTL.AlmLab.SDK.Request;
+using FTL.AlmLab.SDK.Util;
 using HpToolsLauncher.Common;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FTL.ALMLab.Result
+namespace FTL.AlmLab.Result
 {
     public class LabPublisher(IClient client, string entityId, string runId, string nameSuffix, EntityType entityType) : Publisher(client, entityId, runId, nameSuffix, entityType)
     {
@@ -53,7 +53,7 @@ namespace FTL.ALMLab.Result
 
         protected override GetRequestBase GetRunEntityTestSetRunsRequest(IClient client, string runId)
         {
-            return new GetLabRunEntityTestSetRunsRequest(_client, _runId, _entityType);
+            return new GetLabRunEntityTestSetRunsRequest(_client, _runId);
         }
     }
 }

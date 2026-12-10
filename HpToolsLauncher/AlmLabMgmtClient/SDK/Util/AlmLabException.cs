@@ -11,7 +11,7 @@
 
 using System;
 
-namespace FTL.ALMLab.SDK.Util
+namespace FTL.AlmLab.SDK.Util
 {
     public class AlmLabException(string message) : Exception(message)
     {

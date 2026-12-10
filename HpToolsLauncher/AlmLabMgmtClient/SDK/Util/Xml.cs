@@ -15,7 +15,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace FTL.ALMLab.SDK.Util
+namespace FTL.AlmLab.SDK.Util
 {
     public static class Xml
     {
@@ -65,7 +65,7 @@ namespace FTL.ALMLab.SDK.Util
                     list.Add(newEntity);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
                 throw;
@@ -81,7 +81,7 @@ namespace FTL.ALMLab.SDK.Util
             {
                 var doc = XDocument.Parse(xml);
                 if (doc.Root.HasAttributes && int.TryParse(doc.Root.Attribute(TOTAL_RESULTS).Value, out int res))
-                { 
+                {
                     ok = res > 0;
                 }
                 else if (doc.Root.HasElements && doc.Root.Elements(ENTITY).Any())

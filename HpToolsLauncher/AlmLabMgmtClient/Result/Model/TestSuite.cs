@@ -39,7 +39,7 @@ using System.Xml.Serialization;
  * </complexType>
  * 
  */
-namespace FTL.ALMLab.Result.Model
+namespace FTL.AlmLab.Result.Model
 {
     [XmlRoot(ElementName = "testsuite")]
     public class TestSuite
@@ -52,7 +52,7 @@ namespace FTL.ALMLab.Result.Model
 
         [XmlElement(ElementName = "system-out")]
         public string SystemOut { get; set; }
-        
+
         [XmlElement(ElementName = "system-err")]
         public string SystemErr { get; set; }
 
@@ -64,31 +64,31 @@ namespace FTL.ALMLab.Result.Model
 
         [XmlAttribute(AttributeName = "tests")]
         public string Tests { get; set; }
-        
+
         [XmlAttribute(AttributeName = "failures")]
         public string Failures { get; set; }
-        
+
         [XmlAttribute(AttributeName = "errors")]
         public string Errors { get; set; }
-        
+
         [XmlAttribute(AttributeName = "time")]
         public string Time { get; set; }
-        
+
         [XmlAttribute(AttributeName = "disabled")]
         public string Disabled { get; set; }
-        
+
         [XmlAttribute(AttributeName = "skipped")]
         public string Skipped { get; set; }
-        
+
         [XmlAttribute(AttributeName = "timestamp")]
         public string Timestamp { get; set; }
-        
+
         [XmlAttribute(AttributeName = "hostname")]
         public string Hostname { get; set; }
-        
+
         [XmlAttribute(AttributeName = "id")]
         public string Id { get; set; }
-        
+
         [XmlAttribute(AttributeName = "package")]
         public string Package { get; set; }
 

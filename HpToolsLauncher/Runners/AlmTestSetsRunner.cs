@@ -475,10 +475,10 @@ namespace HpToolsLauncher
                 if (tsFolder != null)
                 {
                     removeSetsList.Add(testSetOrFolder);
-                    
+
                     List<TestSetItem> setList = GetAllTestSetsFromDirTree(tsFolder);
                     List<string> orderedTestSets = [];
-                    
+
                     if (setList.Count > 1)
                     {
                         orderedTestSets = PathSorter.SortPaths(setList, _almTestSetsOrderByCriteria);
@@ -507,7 +507,7 @@ namespace HpToolsLauncher
                 {
                     string tsPath = childSet.TestSetFolder.Path.Substring(5).Trim(BACKSLASH_CHAR_ARR);
                     string tsFullPath = $@"{tsPath}\{childSet.Name}";
-                    retVal.Add(new (childSet.ID, childSet.Name, tsFullPath));
+                    retVal.Add(new(childSet.ID, childSet.Name, tsFullPath));
                 }
             }
 
@@ -564,7 +564,7 @@ namespace HpToolsLauncher
             ref ITestSetFolder tsFolder,
             ref string testSuiteName,
             string tsPath,
-            ref bool isTestPath, 
+            ref bool isTestPath,
             ref string testName)
         {
             if (testSuiteName == null) throw new ArgumentNullException("Missing test suite name");
@@ -668,8 +668,8 @@ namespace HpToolsLauncher
         /// <param name="testName"></param>
         /// <returns>the filtered list of tests</returns>
         private IList FilterTests(
-            ITestSet targetTestSet, 
-            bool isTestPath, 
+            ITestSet targetTestSet,
+            bool isTestPath,
             string testName)
         {
             TSTestFactory tsTestFactory = targetTestSet.TSTestFactory;
@@ -792,9 +792,9 @@ namespace HpToolsLauncher
         /// <param name="runDesc"></param>
         /// <param name="scheduler"></param>
         private void SetTestParameters(
-            IList tList, 
-            string testParameters, 
-            TestSuiteRunResults runDesc, 
+            IList tList,
+            string testParameters,
+            TestSuiteRunResults runDesc,
             ITSScheduler scheduler)
         {
             var i = 1;
@@ -860,8 +860,8 @@ namespace HpToolsLauncher
         /// <param name="paramValues"></param>
         /// <returns>true if the list of parameters is valid, false otherwise</returns>
         private bool ValidateParams(
-            string strParams, 
-            out List<string> paramNames, 
+            string strParams,
+            out List<string> paramNames,
             out List<string> paramValues)
         {
             paramNames = [];
@@ -1052,10 +1052,10 @@ namespace HpToolsLauncher
         /// Runs a test set with given parameters
         /// </summary>
         private TestSuiteRunResults RunTestSet(
-            string tsFolderName, 
+            string tsFolderName,
             string tsName,
             int tsIdx,
-            string testParameters, 
+            string testParameters,
             string testSetItem)
         {
             string testSuiteName = tsName.TrimEnd();
@@ -1241,12 +1241,12 @@ namespace HpToolsLauncher
         /// <param name="testPath"></param>
         /// <param name="abortFilename"></param>
         private void SetTestResults(
-            ref ITSTest currentTest, 
-            IExecutionStatus executionStatus, 
-            ITestSet targetTestSet, 
-            TestRunResults activeTestDesc, 
-            TestSuiteRunResults runDesc, 
-            string testPath, 
+            ref ITSTest currentTest,
+            IExecutionStatus executionStatus,
+            ITestSet targetTestSet,
+            TestRunResults activeTestDesc,
+            TestSuiteRunResults runDesc,
+            string testPath,
             string abortFilename)
         {
             if (currentTest == null) throw new ArgumentNullException("Current test set is null.");
@@ -1286,8 +1286,8 @@ namespace HpToolsLauncher
         /// <param name="onlyUpdateState"></param>
         private TestRunResults UpdateTestStatus(
             TestSuiteRunResults runResults,
-            ITestSet targetTestSet, 
-            TestExecStatus testExecStatusObj, 
+            ITestSet targetTestSet,
+            TestExecStatus testExecStatusObj,
             bool onlyUpdateState)
         {
             TestRunResults qTest = null;
@@ -1371,15 +1371,15 @@ namespace HpToolsLauncher
         /// Update run results description
         /// </summary>
         private void UpdateTestsResultsDescription(
-            ref TestRunResults activeTestDesc, 
+            ref TestRunResults activeTestDesc,
             TestSuiteRunResults runDesc,
-            ITSScheduler scheduler, 
+            ITSScheduler scheduler,
             ITestSet targetTestSet,
             string currentTestSetInstances,
             IExecutionStatus executionStatus,
             Stopwatch sw,
-            ref ITSTest prevTest, 
-            ref ITSTest currentTest, 
+            ref ITSTest prevTest,
+            ref ITSTest currentTest,
             string abortFilename)
         {
             var tsExecutionFinished = false;

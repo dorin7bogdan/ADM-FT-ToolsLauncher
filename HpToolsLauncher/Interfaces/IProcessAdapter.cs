@@ -30,9 +30,6 @@
  * ___________________________________________________________________
  */
 
-using HpToolsLauncher.Common;
-using System.Diagnostics;
-
 namespace HpToolsLauncher.Interfaces
 {
     public interface IProcessAdapter

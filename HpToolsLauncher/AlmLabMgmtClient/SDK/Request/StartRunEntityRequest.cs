@@ -9,11 +9,11 @@
  * The information contained herein is subject to change without notice.
  */
 
-using FTL.ALMLab.SDK.Interface;
+using FTL.AlmLab.SDK.Interface;
 using HpToolsLauncher.Common;
 using System.Collections.Generic;
 
-namespace FTL.ALMLab.SDK.Request
+namespace FTL.AlmLab.SDK.Request
 {
     public class StartRunEntityRequest(IClient client, string suffix, string runId, string duration, string envConfigId) : PostRequest(client, runId)
     {
